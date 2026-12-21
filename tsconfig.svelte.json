@@ -1,0 +1,6 @@
+// For svelte-check. Kept apart because oxlint cannot read a config with a content mapper.
+{
+  "extends": "./tsconfig.json",
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+  "include": ["src", "topics", "tests", "vite.config.ts"]
+}

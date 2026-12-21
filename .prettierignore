@@ -1,0 +1,4 @@
+dist/
+data/
+server/target/
+package-lock.json

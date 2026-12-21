@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit that does not pass every check. Enabled by `npm install`.
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+npm run check

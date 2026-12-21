@@ -1,0 +1,36 @@
+{
+  "name": "under-load",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "dev": "npm run server & vite",
+    "server": "cargo run --quiet --manifest-path server/Cargo.toml",
+    "build": "vite build && cargo build --release --manifest-path server/Cargo.toml",
+    "start": "server/target/release/under-load",
+    "format": "prettier --write . && cargo fmt --manifest-path server/Cargo.toml",
+    "check": "npm run check:web && npm run check:server",
+    "check:web": "prettier --check . && oxlint && svelte-check --tsconfig tsconfig.svelte.json --fail-on-warnings && node --test",
+    "check:server": "cd server && cargo fmt --check && cargo clippy --quiet --all-targets -- -D warnings && cargo test --quiet"
+  },
+  "devDependencies": {
+    "@sveltejs/ts-content-mapper": "^0.2.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^24.19.5",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1"
+  }
+}
