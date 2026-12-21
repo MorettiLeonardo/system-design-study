@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Under Load</title>
+    <meta
+      name="description"
+      content="Learn system design by running live systems and breaking them."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script>
+      // Runs before the first paint, so the page never flashes the wrong theme or language.
+      (() => {
+        const saved = (key) => {
+          try {
+            return localStorage.getItem(key);
+          } catch {
+            return null;
+          }
+        };
+        const root = document.documentElement;
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = saved('theme') ?? (dark ? 'dark' : 'light');
+        root.lang = saved('lang') ?? (navigator.language.startsWith('pt') ? 'pt' : 'en');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
