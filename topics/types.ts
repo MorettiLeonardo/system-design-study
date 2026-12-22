@@ -136,3 +136,29 @@ export type Topic = About & {
   chart?: (ChartAbout & { limit?: { label: Phrase } }) | undefined;
   start(): Run;
 };
+
+/** A page outside this site. */
+export type Source = { name: string; url: string };
+export type Subject = {
+  title: Phrase;
+  text: Phrase;
+  tools?: string[];
+  links: Source[];
+  /** Id of the topic of this site where the subject can be tried. */
+  topic?: string;
+};
+export type Step = {
+  title: Phrase;
+  text: Phrase;
+  subjects: Subject[];
+  project?: { title: Phrase; text: Phrase };
+};
+/** Steps that belong together. A roadmap with a single area needs no title for it. */
+export type Area = { title?: Phrase; text?: Phrase; steps: Step[] };
+export type Roadmap = {
+  id: string;
+  title: Phrase;
+  tagline: Phrase;
+  intro: Phrase;
+  areas: Area[];
+};
