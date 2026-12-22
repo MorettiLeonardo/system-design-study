@@ -1,6 +1,8 @@
 <script lang="ts">
   import { topics } from '../topics/index.ts';
+  import { roadmaps } from '../topics/roadmaps/index.ts';
   import Home from './components/Home.svelte';
+  import RoadmapPage from './components/RoadmapPage.svelte';
   import Sidebar from './components/Sidebar.svelte';
   import TopicPage from './components/TopicPage.svelte';
   import { progress } from './lib/progress.svelte.ts';
@@ -9,10 +11,12 @@
   import { ui } from './lib/ui.ts';
 
   const topic = $derived(topics.find(({ id }) => id === route.id));
+  const roadmap = $derived(roadmaps.find(({ id }) => id === route.id));
+  const title = $derived((topic ?? roadmap)?.title);
 </script>
 
 <svelte:head>
-  <title>{topic ? `${t(topic.title)} | ${t(ui.name)}` : t(ui.name)}</title>
+  <title>{title ? `${t(title)} | ${t(ui.name)}` : t(ui.name)}</title>
 </svelte:head>
 
 <a
@@ -39,6 +43,8 @@
     {/if}
     {#if topic}
       {#key topic.id}<TopicPage {topic} />{/key}
+    {:else if roadmap}
+      <RoadmapPage {roadmap} />
     {:else if route.id === ''}
       <Home />
     {:else}

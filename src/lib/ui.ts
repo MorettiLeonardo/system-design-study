@@ -41,6 +41,12 @@ export const ui = {
   notFound: p('This topic does not exist', 'Este tópico não existe'),
   backHome: p('See all topics', 'Ver todos os tópicos'),
 
+  allSteps: p('All steps', 'Todos os passos'),
+  subjects: (n: number) => p(`${n} subjects`, `${n} assuntos`),
+  tools: p('Tools', 'Ferramentas'),
+  tryLive: (title: Phrase) => p(`Try it here: ${title.en}`, `Teste aqui: ${title.pt}`),
+  project: (title: Phrase) => p(`Project: ${title.en}`, `Projeto: ${title.pt}`),
+
   diagram: p('Live diagram', 'Diagrama ao vivo'),
   controls: p('Controls', 'Controles'),
   readings: p('Current readings', 'Leituras atuais'),
