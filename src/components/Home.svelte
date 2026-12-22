@@ -1,5 +1,6 @@
 <script lang="ts">
   import { topics } from '../../topics/index.ts';
+  import { roadmaps } from '../../topics/roadmaps/index.ts';
   import { progress } from '../lib/progress.svelte.ts';
   import { isDone, nextTopic, QUESTIONS, score } from '../lib/scoring.ts';
   import { t } from '../lib/settings.svelte.ts';
@@ -67,6 +68,21 @@
   {/each}
 </section>
 
+<section aria-labelledby="roadmaps">
+  <h2 id="roadmaps">{t(ui.roadmaps)}</h2>
+  <p>{t(ui.roadmapsLead)}</p>
+  <ul>
+    {#each roadmaps as { id, title, tagline, areas } (id)}
+      {const steps = $derived(areas.flatMap((area) => area.steps))}
+      <li>
+        <a href="#/{id}">{t(title)}</a>
+        <p>{t(tagline)}</p>
+        <small>{t(ui.roadmapSize(steps.length, steps.flatMap((s) => s.subjects).length))}</small>
+      </li>
+    {/each}
+  </ul>
+</section>
+
 <style>
   header {
     display: grid;
@@ -97,7 +113,8 @@
   h3 {
     margin: var(--gap-4) 0 var(--gap-3);
   }
-  ol {
+  ol,
+  ul {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gap-4) var(--gap-3);
@@ -105,6 +122,13 @@
   }
   .example {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--gap-3);
+  }
+  ul li {
+    gap: 0.3rem;
   }
   li {
     position: relative;
@@ -163,11 +187,12 @@
       padding-top: var(--gap-3);
     }
     ol,
+    ul,
     .example {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--gap-3);
     }
-    li {
+    ol li {
       grid-template-columns: 6.5rem minmax(0, 1fr);
       gap: 0.875rem;
     }

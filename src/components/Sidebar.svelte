@@ -1,5 +1,6 @@
 <script lang="ts">
   import { topics } from '../../topics/index.ts';
+  import { roadmaps } from '../../topics/roadmaps/index.ts';
   import { settings, t } from '../lib/settings.svelte.ts';
   import { ui } from '../lib/ui.ts';
   import Ring from './Ring.svelte';
@@ -42,6 +43,22 @@
           </li>
         {/each}
       </ol>
+    </nav>
+    <nav aria-labelledby="roadmaps-menu">
+      <p id="roadmaps-menu">{t(ui.roadmaps)}</p>
+      <ul>
+        {#each roadmaps as { id, title } (id)}
+          <li>
+            <a
+              href="#/{id}"
+              aria-current={id === current ? 'page' : undefined}
+              onclick={() => (open = false)}
+            >
+              {t(title)}
+            </a>
+          </li>
+        {/each}
+      </ul>
     </nav>
 
     <div class="settings">
@@ -109,10 +126,10 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: var(--gap-3);
   }
-  ol {
+  ol,
+  ul {
     display: grid;
     gap: 2px;
     list-style: none;
@@ -135,9 +152,15 @@
     background: var(--node);
     font-weight: 600;
   }
+  nav p {
+    padding: 0.25rem 0.5rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
   .settings {
     display: grid;
     justify-items: start;
+    margin-top: auto;
     gap: var(--gap-2);
     padding: 0 0.5rem;
   }

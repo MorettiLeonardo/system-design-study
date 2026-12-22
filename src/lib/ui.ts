@@ -4,7 +4,7 @@ import { p, same, type Phrase } from '../../topics/types.ts';
 export const ui = {
   name: same('Under Load'),
   skip: p('Skip to content', 'Ir para o conteúdo'),
-  menu: p('Topics', 'Tópicos'),
+  menu: same('Menu'),
   language: p('Language', 'Idioma'),
   darkTheme: p('Dark theme', 'Tema escuro'),
 
@@ -41,6 +41,13 @@ export const ui = {
   notFound: p('This topic does not exist', 'Este tópico não existe'),
   backHome: p('See all topics', 'Ver todos os tópicos'),
 
+  roadmaps: same('Roadmaps'),
+  roadmapsLead: p(
+    'Longer study plans: what to learn, in which order, and where to read about it.',
+    'Planos de estudo mais longos: o que aprender, em que ordem e onde ler sobre cada assunto.',
+  ),
+  roadmapSize: (steps: number, subjects: number) =>
+    p(`${steps} steps, ${subjects} subjects`, `${steps} passos, ${subjects} assuntos`),
   allSteps: p('All steps', 'Todos os passos'),
   subjects: (n: number) => p(`${n} subjects`, `${n} assuntos`),
   tools: p('Tools', 'Ferramentas'),
