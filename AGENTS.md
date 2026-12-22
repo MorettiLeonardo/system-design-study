@@ -20,9 +20,10 @@ Needs Node 24 or later and Rust. `rust-toolchain.toml` pins the Rust version.
   - `types.ts` is the topic format and `engine.ts` runs it
   - `format.ts` writes numbers with their units in both languages
   - `ids.json` lists the topic ids in learning order. The Rust server compiles it in
+  - `roadmaps/` holds the two study plans: texts and links only, with no simulation and no saved progress. `sources.ts` lists every outside page they link to
 - `src/`: the Svelte app. `components/` is what you see, `lib/` is everything else
   - `lib/board.ts` draws every diagram from the `Scene` a topic returns
-  - `lib/route.svelte.ts` reads the address: `#/caching/2` is the second experiment, `#/caching/video` the video, `#/caching/quiz` the questionnaire
+  - `lib/route.svelte.ts` reads the address: `#/caching/2` is the second experiment, `#/caching/video` the video, `#/caching/quiz` the questionnaire, `#/backend-roadmap/3` the third step of a roadmap
   - `lib/scoring.ts` holds the rule for when a topic is done
 - `server/`: the Rust API that stores progress in `data/progress.db`
 - `lessons/`: one narrated video per topic, in Portuguese, made with the `video-lesson` skill. Not in git. `lessons/README.md` says how to make them again

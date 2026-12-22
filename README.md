@@ -22,6 +22,15 @@ Each topic is a small system you can play with: send it more traffic, crash a se
 
 Every topic has four parts: the experiments, a narrated video, a short summary and a questionnaire with 20 questions. A topic is done when 16 answers are right.
 
+## Roadmaps
+
+Two longer study plans say what to learn, in which order, and where to read about it. Where a subject has a simulation here, the plan links to it.
+
+| Roadmap            | What it covers                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript backend | 24 steps: computer fundamentals, algorithms, databases and APIs, TypeScript and Node.js, distributed systems and system design      |
+| Applied AI         | 7 steps: how language models work, RAG, agents, evals, cost, security and production, with a project at the end of almost every one |
+
 ## Run it
 
 You need [Node](https://nodejs.org) 24 or later and [Rust](https://rustup.rs).
