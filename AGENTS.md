@@ -22,9 +22,10 @@ Needs Node 24 or later and Rust. `rust-toolchain.toml` pins the Rust version.
   - `ids.json` lists the topic ids in learning order. The Rust server compiles it in
 - `src/`: the Svelte app. `components/` is what you see, `lib/` is everything else
   - `lib/board.ts` draws every diagram from the `Scene` a topic returns
-  - `lib/route.svelte.ts` reads the address: `#/caching/2` is the second experiment, `#/caching/quiz` the questionnaire
+  - `lib/route.svelte.ts` reads the address: `#/caching/2` is the second experiment, `#/caching/video` the video, `#/caching/quiz` the questionnaire
   - `lib/scoring.ts` holds the rule for when a topic is done
 - `server/`: the Rust API that stores progress in `data/progress.db`
+- `lessons/`: one narrated video per topic, in Portuguese, made with the `video-lesson` skill. Not in git. `lessons/README.md` says how to make them again
 - `tests/`: checks every topic, including that each lesson is true in its own simulation
 
 ## Adding a topic

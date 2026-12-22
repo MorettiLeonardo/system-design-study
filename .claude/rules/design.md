@@ -21,7 +21,7 @@ White, spacious and simple, with one thing to do at a time. Black, white and one
 
 ## Layout
 
-- A topic has three parts, each with its own address: the experiments, the summary and the questionnaire. Never show two at once.
+- A topic has four parts, each with its own address: the experiments, the video, the summary and the questionnaire. Never show two at once.
 - An experiment shows its text, only the controls it uses, the diagram and the readings. Everything else waits, closed, under "More controls" and "Behind the numbers".
 - Going to the next experiment keeps the simulation running, because many build on the one before.
 - On phones the order is the same, in one column.

@@ -83,6 +83,7 @@ pub fn router(db: Db) -> Router {
             "/api/{*rest}",
             any(async || ApiError::NotFound("no such API route")),
         )
+        .nest_service("/lessons", ServeDir::new("lessons"))
         .fallback_service(ServeDir::new("dist"))
         .with_state(db)
 }

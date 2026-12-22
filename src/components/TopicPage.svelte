@@ -7,6 +7,7 @@
   import { ui } from '../lib/ui.ts';
   import Quiz from './Quiz.svelte';
   import Simulation from './Simulation.svelte';
+  import Video from './Video.svelte';
 
   const { topic }: { topic: Topic } = $props();
 
@@ -15,10 +16,11 @@
   const step = $derived(steps[Number(route.part)] ? Number(route.part) : 0);
   const last = $derived(step === steps.length - 1);
   const part = $derived(
-    (['summary', 'quiz'] as const).find((name) => name === route.part) ?? 'steps',
+    (['video', 'summary', 'quiz'] as const).find((name) => name === route.part) ?? 'steps',
   );
   const parts = $derived([
     { name: 'steps', href: `#/${topic.id}`, label: ui.steps },
+    { name: 'video', href: `#/${topic.id}/video`, label: ui.video },
     { name: 'summary', href: `#/${topic.id}/summary`, label: ui.summary },
     { name: 'quiz', href: `#/${topic.id}/quiz`, label: ui.quiz },
   ]);
@@ -60,6 +62,8 @@
         </a>
       </nav>
     </Simulation>
+  {:else if part === 'video'}
+    <Video {topic} />
   {:else if part === 'summary'}
     <dl>
       <dt>{t(ui.what)}</dt>
@@ -121,6 +125,10 @@
     }
     header .segmented {
       width: 100%;
+      overflow-x: auto;
+    }
+    header .segmented a {
+      padding-inline: 0.25rem;
     }
     dl {
       grid-template-columns: minmax(0, 1fr);

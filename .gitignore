@@ -3,3 +3,4 @@ dist/
 target/
 data/
 .claude/settings.local.json
+lessons/
