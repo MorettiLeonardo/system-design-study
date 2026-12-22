@@ -4,6 +4,7 @@ import { QUESTIONS } from '../src/lib/scoring.ts';
 import { TICK } from '../topics/engine.ts';
 import ids from '../topics/ids.json' with { type: 'json' };
 import { topics } from '../topics/index.ts';
+import { roadmaps } from '../topics/roadmaps/index.ts';
 import type { AnyControl, Phrase, Run } from '../topics/types.ts';
 
 const isPhrase = (value: object): value is Phrase =>
@@ -63,6 +64,36 @@ test('the topics match ids.json, in the same order', () => {
     ids,
   );
 });
+
+test('every page has its own address', () => {
+  const pages = [...topics, ...roadmaps].map(({ id }) => id);
+  assert.equal(new Set(pages).size, pages.length);
+});
+
+for (const roadmap of roadmaps) {
+  describe(roadmap.id, () => {
+    const steps = roadmap.areas.flatMap((area) => area.steps);
+
+    test('has every text in both languages and no interview wording', () => {
+      checkPhrases(phrases(roadmap));
+      for (const text of phrases(roadmap).flatMap(({ en, pt }) => [en, pt]))
+        assert.equal(text.split('`').length % 2, 1, `open backtick in: ${text}`);
+    });
+
+    test('every subject has something to read and links to topics that exist', () => {
+      for (const { title, subjects } of steps) {
+        assert.equal(new Set(subjects.map((subject) => subject.title.en)).size, subjects.length);
+        for (const { title: name, links, topic } of subjects) {
+          const where = `${title.en}, ${name.en}`;
+          assert.ok(links.length > 0, `${where}: no links`);
+          assert.equal(new Set(links).size, links.length, `${where}: repeated link`);
+          for (const { url } of links) assert.equal(new URL(url).protocol, 'https:', where);
+          if (topic) assert.ok(ids.includes(topic), `${where}: unknown topic ${topic}`);
+        }
+      }
+    });
+  });
+}
 
 for (const topic of topics) {
   describe(topic.id, { concurrency: true }, () => {
